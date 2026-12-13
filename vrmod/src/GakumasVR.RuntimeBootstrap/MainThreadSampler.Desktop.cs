@@ -46,6 +46,12 @@ internal sealed partial class MainThreadSampler
     {
         DesktopBinding? b = _desktopBinding;
         if (b == null) return;
+        if (_pausedDesktop == b)
+        {
+            // Last retry while the source camera is still rooted. Never use a retired pointer.
+            ResumeDesktopCamera();
+            _pausedDesktop = null;
+        }
         _desktopBinding = null;
         _nextDesktopAttempt = Environment.TickCount64 + 1_800;
         try

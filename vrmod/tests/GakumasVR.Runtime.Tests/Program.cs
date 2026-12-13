@@ -31,6 +31,36 @@ Run("Desktop background defaults off and survives settings validation", () =>
         !new VrSettingsEditor(editor.Draft).Draft.Render.LimitClassroomBackground)
         throw new InvalidOperationException("Desktop option not retained");
 });
+Run("Classroom refresh is opt-in and independent of the legacy background setting", () =>
+{
+    var original = VrSettings.CreateApprovedDefaults();
+    var editor = new VrSettingsEditor(original);
+    int index = editor.Entries.ToList().FindIndex(e => e.Path == "Render.HalfRateClassroomBackground");
+    if (index < 0 || original.Render.HalfRateClassroomBackground)
+        throw new InvalidOperationException("Unexpected background refresh default");
+    editor.Change(index, 1);
+    var saved = new VrSettingsEditor(editor.Draft).Draft.Render;
+    if (!saved.HalfRateClassroomBackground || saved.LimitClassroomBackground ||
+        saved.EyeRenderScale != original.Render.EyeRenderScale || original.Render.HalfRateClassroomBackground)
+        throw new InvalidOperationException("Background refresh changed unrelated settings");
+});
+Run("Alternate desktop frames resume before another pause and stop when stereo is lost", () =>
+{
+    bool paused = false;
+    int skipped = 0;
+    for (int frame = 0; frame < 12; frame++)
+    {
+        paused = MainThreadSampler.ShouldPauseDesktop(true, false, true, paused, true);
+        if (paused) skipped++;
+        if (MainThreadSampler.ShouldPauseDesktop(true, false, false, paused, true))
+            throw new InvalidOperationException("Repeated callback changed desktop state");
+    }
+    if (skipped != 6 || paused ||
+        MainThreadSampler.ShouldPauseDesktop(false, false, true, false, true) ||
+        MainThreadSampler.ShouldPauseDesktop(true, false, true, false, false) ||
+        MainThreadSampler.ShouldPauseDesktop(true, true, true, false, true))
+        throw new InvalidOperationException("Unsafe desktop pause");
+});
 Run("Disabled logging creates no files or captures and I/O failure is nonfatal", () =>
 {
     string folder = Path.Combine(output, "logging-" + Guid.NewGuid().ToString("N"));

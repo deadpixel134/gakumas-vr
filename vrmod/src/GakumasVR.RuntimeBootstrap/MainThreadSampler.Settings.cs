@@ -47,7 +47,8 @@ internal sealed partial class MainThreadSampler
         _stereoVisualEffectMode = settings.Render.VisualEffectMode;
         _manualVisualEffects = settings.Render.ManualVisualEffects;
         _stereoRenderResolutionScale = settings.Render.EyeRenderScale;
-        _limitClassroomBackground = settings.Render.LimitClassroomBackground;
+        _halfRateClassroomBackground = settings.Render.HalfRateClassroomBackground;
+        _limitClassroomBackground = settings.Render.LimitClassroomBackground || _halfRateClassroomBackground;
         _stereoWorldEyeOffsetScale = settings.Render.WorldEyeOffsetScale;
         _liveSpatialProfile = settings.Spatial.Live;
         _nonLiveSpatialProfile = settings.Spatial.NonLive;

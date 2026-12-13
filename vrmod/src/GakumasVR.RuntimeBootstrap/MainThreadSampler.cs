@@ -312,7 +312,8 @@ internal sealed partial class MainThreadSampler
         _stereoVisualEffectMode = settings.Render.VisualEffectMode;
         _manualVisualEffects = settings.Render.ManualVisualEffects;
         _stereoRenderResolutionScale = settings.Render.EyeRenderScale;
-        _limitClassroomBackground = settings.Render.LimitClassroomBackground;
+        _halfRateClassroomBackground = settings.Render.HalfRateClassroomBackground;
+        _limitClassroomBackground = settings.Render.LimitClassroomBackground || _halfRateClassroomBackground;
         _stereoWorldEyeOffsetScale = settings.Render.WorldEyeOffsetScale;
         _liveSpatialProfile = settings.Spatial.Live;
         _nonLiveSpatialProfile = settings.Spatial.NonLive;
@@ -389,19 +390,24 @@ internal sealed partial class MainThreadSampler
 
         try
         {
-            if (frameCount != _lastStereoPumpFrameCount)
+            bool newFrame = frameCount != _lastStereoPumpFrameCount;
+            bool wasPaused = _pausedDesktop != null;
+            if (newFrame)
             {
                 _lastStereoPumpFrameCount = frameCount;
+                if (wasPaused) ResumeDesktopCamera();
                 TryPumpStereo();
             }
 
             long now = Environment.TickCount64;
             long previous = Interlocked.Read(ref _lastSampleMilliseconds);
-            if (now - previous >= 100 &&
+            // A failed resume must not stall camera discovery or scene retirement.
+            if ((_pausedDesktop == null || _desktopCadenceFailed) && now - previous >= 100 &&
                 Interlocked.CompareExchange(ref _lastSampleMilliseconds, now, previous) == previous)
             {
                 TryCapture();
             }
+            if (newFrame && _halfRateClassroomBackground) PauseDesktopForFrame(newFrame, wasPaused);
         }
         catch (Exception exception)
         {
