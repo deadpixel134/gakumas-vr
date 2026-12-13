@@ -52,7 +52,7 @@ public static class Entrypoint
 internal static class RuntimeProbe
 {
     private static readonly object LogLock = new();
-    internal const string BootstrapVersion = "0.178.7";
+    internal const string BootstrapVersion = "0.178.8";
     private const int ModuleTimeoutMilliseconds = 60_000;
     private const int DomainTimeoutMilliseconds = 60_000;
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -300,7 +300,7 @@ internal static class RuntimeProbe
         {
             string root = Path.GetDirectoryName(Process.GetCurrentProcess().MainModule?.FileName)
                 ?? Directory.GetCurrentDirectory();
-            LogStorage.Initialize(root);
+            LogStorage.Initialize(root, installed: true);
             LoggingEnabled = LogStorage.IsEnabled(root);
         }
         catch { LoggingEnabled = false; }

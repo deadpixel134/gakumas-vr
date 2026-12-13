@@ -171,6 +171,11 @@ try {
     [System.IO.Directory]::CreateDirectory((Join-Path $localifyGame 'vrmod\logs')) | Out-Null
     [System.IO.File]::WriteAllText((Join-Path $localifyGame 'vrmod\logs\runtime-bootstrap.jsonl'), 'old-log')
     & $installScript -GameRoot $localifyGame -PackageRoot $package
+    Assert-Equal 'old-log' (Get-Content -Raw -LiteralPath (Join-Path $localifyGame 'vrmod\logs\runtime-bootstrap.jsonl')) 'Installer must wait for first launch.'
+    [IO.File]::WriteAllText((Join-Path $localifyGame 'vrmod\logs\v0.178.0-test.bmp'), 'keep')
+    $migration = Start-Process -FilePath (Join-Path $package 'GakumasVR.Installer.exe') -ArgumentList @('--initialize-logging', ('"' + $localifyGame + '"')) -WindowStyle Hidden -Wait -PassThru
+    Assert-Equal 0 $migration.ExitCode 'First-run logging initialization failed.'
+    Assert-True (Test-Path -LiteralPath (Join-Path $localifyGame 'vrmod\logs\v0.178.0-test.bmp')) 'First launch deleted a capture.'
     Assert-Equal 'off' (Get-Content -Raw -LiteralPath (Join-Path $localifyGame 'vrmod\config\logging-enabled.txt')) 'Logging was not disabled on first upgrade.'
     Assert-True (-not (Test-Path -LiteralPath (Join-Path $localifyGame 'vrmod\logs\runtime-bootstrap.jsonl'))) 'Old runtime log survived migration.'
     [System.IO.File]::WriteAllText((Join-Path $localifyGame 'vrmod\config\logging-enabled.txt'), 'on')
