@@ -579,6 +579,14 @@ internal static partial class OpenXrProbe
         PanelSwapchainResources? uiPanel = null;
         EyeSwapchainResources? leftEyePanel = null;
         EyeSwapchainResources? rightEyePanel = null;
+        long lastSubmittedPair = 0;
+        bool queuedEyeWork = false;
+        void DrainEyes()
+        {
+            if (!queuedEyeWork) return;
+            D3D11Interop.WaitForGpuLowLatency(context, gpuCompletionQuery, 2_000);
+            queuedEyeWork = false;
+        }
         D3D11VerticalBlitter? verticalBlitter = null;
         string textureDescription = string.Empty;
         string sourceDescriptionText = string.Empty;
@@ -998,6 +1006,7 @@ internal static partial class OpenXrProbe
                         latestLeftView,
                         latestRightView);
                 bool submittedWorldStereo = false;
+                long pendingPair = 0;
                 bool rawHandPanelEligible = controllerFrame.PanelEnabled && handPanelInView;
                 if (controllerFrame.PanelEnabled && !rawHandPanelEligible)
                 {
@@ -1572,6 +1581,7 @@ internal static partial class OpenXrProbe
                             if (leftEyePanel is null || !leftEyePanel.Matches(leftDescription))
                             {
                                 frameLoopStage = "recreate-left-eye-swapchain";
+                                DrainEyes();
                                 EyeSwapchainResources replacement = CreateEyeSwapchainResources(
                                     session,
                                     leftDescription,
@@ -1585,6 +1595,7 @@ internal static partial class OpenXrProbe
                             if (rightEyePanel is null || !rightEyePanel.Matches(rightDescription))
                             {
                                 frameLoopStage = "recreate-right-eye-swapchain";
+                                DrainEyes();
                                 EyeSwapchainResources replacement = CreateEyeSwapchainResources(
                                     session,
                                     rightDescription,
@@ -1599,10 +1610,10 @@ internal static partial class OpenXrProbe
                             verticalBlitter ??= new D3D11VerticalBlitter(device);
                             long stereoCopyStartedTimestamp = Stopwatch.GetTimestamp();
                             frameLoopStage = "copy-stereo-pair";
+                            queuedEyeWork = true;
                             long stereoGpuWaitDurationTicks =
                                 CopyStereoPairToSwapchains(
                                 context,
-                                gpuCompletionQuery,
                                 leftEyePanel,
                                 stereoTextures.LeftTexture,
                                 leftDescription,
@@ -1690,6 +1701,7 @@ internal static partial class OpenXrProbe
                             }
                             layers = layerPointers;
                             submittedWorldStereo = stereoTextures.UsesWorldSpace;
+                            pendingPair = stereoTextures.PublishedTimestamp;
                         }
                     }
                     finally
@@ -1742,6 +1754,11 @@ internal static partial class OpenXrProbe
                 if (frameResult != XrSuccess)
                 {
                     break;
+                }
+                if (pendingPair > 0)
+                {
+                    StereoPerformanceTelemetry.RecordDisplayedPair(pendingPair != lastSubmittedPair);
+                    lastSubmittedPair = pendingPair;
                 }
 #if !GAKUMAS_PUBLIC
                 controllerActions?.SubmitContactHaptics(submittedWorldStereo && !menuBlocksGame && controllerFrame.ActionsFocused &&
@@ -1812,6 +1829,9 @@ internal static partial class OpenXrProbe
         }
         finally
         {
+            Exception? drainFailure = null;
+            try { DrainEyes(); }
+            catch (Exception error) { drainFailure = error; }
             if (gpuCompletionQuery != IntPtr.Zero)
             {
                 D3D11Interop.Release(gpuCompletionQuery);
@@ -1860,8 +1880,12 @@ internal static partial class OpenXrProbe
             settingsOverlay?.Dispose();
             verticalBlitter?.Dispose();
             pointerInput?.Dispose();
-            DestroyEyeSwapchainResources(rightEyePanel, destroySwapchain);
-            DestroyEyeSwapchainResources(leftEyePanel, destroySwapchain);
+            // Leave outstanding images to parent session teardown on device failure.
+            if (drainFailure is null)
+            {
+                DestroyEyeSwapchainResources(rightEyePanel, destroySwapchain);
+                DestroyEyeSwapchainResources(leftEyePanel, destroySwapchain);
+            }
             DestroyPanelSwapchainResources(uiPanel, destroySwapchain);
             DestroyPanelSwapchainResources(cursorPanel, destroySwapchain);
             DestroyPanelSwapchainResources(panel, destroySwapchain);
@@ -1878,6 +1902,8 @@ internal static partial class OpenXrProbe
             {
                 _ = destroySpace(localSpace);
             }
+            if (drainFailure is not null)
+                throw new InvalidOperationException("Stereo GPU drain failed.", drainFailure);
 
         }
     }
@@ -2307,7 +2333,6 @@ internal static partial class OpenXrProbe
 
     private static long CopyStereoPairToSwapchains(
         IntPtr context,
-        IntPtr gpuCompletionQuery,
         EyeSwapchainResources leftResources,
         IntPtr leftSourceTexture,
         D3D11Texture2DDescription leftSourceDescription,
@@ -2379,12 +2404,10 @@ internal static partial class OpenXrProbe
                 rightSourceDescription.Height,
                 rightSourceDescription.Format,
                 brightenVrEye: true);
-            long gpuWaitStartedTimestamp = Stopwatch.GetTimestamp();
-            D3D11Interop.WaitForGpuLowLatency(
-                context,
-                gpuCompletionQuery,
-                2_000);
-            return Stopwatch.GetTimestamp() - gpuWaitStartedTimestamp;
+            // Unity, both command lists and XR use the same protected immediate
+            // context. Submit before release and drain before destroying images.
+            D3D11Interop.Flush(context);
+            return 0;
         }
         finally
         {

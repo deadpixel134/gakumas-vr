@@ -53,6 +53,8 @@ internal sealed class StereoPerformanceProbeRecord
     public long SourceToCloneOnePresentLaterCount { get; init; }
     public long SourceToCloneTwoOrMorePresentsLaterCount { get; init; }
     public long OpenXrStereoSubmitCount { get; init; }
+    public long OpenXrFreshPairCount { get; init; }
+    public long OpenXrRepeatedPairCount { get; init; }
     public double? OpenXrPairAgeAverageMilliseconds { get; init; }
     public double? OpenXrPairAgeMaximumMilliseconds { get; init; }
     public double? OpenXrStereoCopyAverageMilliseconds { get; init; }
@@ -126,6 +128,14 @@ internal static class StereoPerformanceTelemetry
     private static long _sourceToCloneOnePresentLaterCount;
     private static long _sourceToCloneTwoOrMorePresentsLaterCount;
     private static long _openXrStereoSubmitCount;
+    private static long _freshPairs;
+    private static long _repeatedPairs;
+
+    public static void RecordDisplayedPair(bool fresh)
+    {
+        if (fresh) Interlocked.Increment(ref _freshPairs);
+        else Interlocked.Increment(ref _repeatedPairs);
+    }
     private static long _openXrPairAgeCount;
     private static long _openXrPairAgeTicksTotal;
     private static long _openXrPairAgeTicksMaximum;
@@ -510,6 +520,8 @@ internal static class StereoPerformanceTelemetry
                 SourceToCloneTwoOrMorePresentsLaterCount =
                     Exchange(ref _sourceToCloneTwoOrMorePresentsLaterCount),
                 OpenXrStereoSubmitCount = Exchange(ref _openXrStereoSubmitCount),
+                OpenXrFreshPairCount = Exchange(ref _freshPairs),
+                OpenXrRepeatedPairCount = Exchange(ref _repeatedPairs),
                 OpenXrPairAgeAverageMilliseconds = AverageMilliseconds(pairAgeTotal, pairAgeCount),
                 OpenXrPairAgeMaximumMilliseconds = MaximumMilliseconds(pairAgeMaximum, pairAgeCount),
                 OpenXrStereoCopyAverageMilliseconds = AverageMilliseconds(copyTotal, copyCount),
