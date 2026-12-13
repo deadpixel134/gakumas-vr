@@ -68,6 +68,8 @@ public sealed class VrRuntimeSettings
 
 public sealed class VrRenderSettings
 {
+    public bool LimitClassroomBackground { get; set; }
+
     public float EyeRenderScale { get; set; } = 0.65f;
 
     public float WorldEyeOffsetScale { get; set; } = 0.275f;
@@ -255,6 +257,7 @@ public static class VrSettingsValidator
             Runtime = new VrRuntimeSettings { Enabled = runtime.Enabled },
             Render = new VrRenderSettings
             {
+                LimitClassroomBackground = render.LimitClassroomBackground,
                 EyeRenderScale = ValidateRange(
                     render.EyeRenderScale,
                     0.50f,

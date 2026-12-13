@@ -32,6 +32,7 @@ internal sealed partial class MainForm : Form
     private readonly NumericUpDown _nonLiveEyeMultiplier = Number(0m, 4m, 0.05m, 2);
     private readonly NumericUpDown _nonLiveHeadMultiplier = Number(0m, 4m, 0.05m, 2);
     private readonly NumericUpDown _nonLiveLocomotionMultiplier = Number(0m, 4m, 0.05m, 2);
+    private readonly CheckBox _classroomBackground = TaggedCheckBox("LimitClassroomBackground");
     private readonly CheckBox _liveSixDof = TaggedCheckBox("LiveSixDofEnabled");
     private readonly ComboBox _vfx = ChoiceCombo();
     private readonly CheckBox _manualPostProcessing = TaggedCheckBox("EffectEnabled");
@@ -240,6 +241,7 @@ internal sealed partial class MainForm : Form
         eyeScalePanel.Controls.Add(_eyeScaleWarning);
         AddRow(grid, "EyeScale", eyeScalePanel);
         AddRow(grid, "WorldEyeScale", _worldEyeScale);
+        AddRow(grid, "ClassroomBackground", _classroomBackground);
         AddRow(grid, "LiveSixDof", _liveSixDof);
         AddRow(grid, "VfxMode", _vfx);
         AddRow(grid, "VfxPostProcessing", _manualPostProcessing);
@@ -643,6 +645,7 @@ internal sealed partial class MainForm : Form
             Render = new VrRenderSettings
             {
                 EyeRenderScale = (float)_eyeScale.Value,
+                LimitClassroomBackground = _classroomBackground.Checked,
                 WorldEyeOffsetScale = (float)_worldEyeScale.Value,
                 VisualEffectMode = Selected(_vfx, VrVisualEffectModes.Approved),
                 ManualVisualEffects = new VrManualVisualEffectSettings
@@ -739,6 +742,7 @@ internal sealed partial class MainForm : Form
     {
         _runtimeEnabled.Checked = settings.Runtime.Enabled;
         Set(_eyeScale, settings.Render.EyeRenderScale);
+        _classroomBackground.Checked = settings.Render.LimitClassroomBackground;
         Set(_worldEyeScale, settings.Render.WorldEyeOffsetScale);
         ApplySpatialProfile(settings.Spatial.Live, _liveCharacterScale, _liveEyeAuto, _liveEyeMultiplier,
             _liveHeadAuto, _liveHeadMultiplier, _liveLocomotionAuto, _liveLocomotionMultiplier);

@@ -312,6 +312,7 @@ internal sealed partial class MainThreadSampler
         _stereoVisualEffectMode = settings.Render.VisualEffectMode;
         _manualVisualEffects = settings.Render.ManualVisualEffects;
         _stereoRenderResolutionScale = settings.Render.EyeRenderScale;
+        _limitClassroomBackground = settings.Render.LimitClassroomBackground;
         _stereoWorldEyeOffsetScale = settings.Render.WorldEyeOffsetScale;
         _liveSpatialProfile = settings.Spatial.Live;
         _nonLiveSpatialProfile = settings.Spatial.NonLive;
@@ -430,6 +431,12 @@ internal sealed partial class MainThreadSampler
         string scene = InvokeSceneName(coreImage);
         _stereoPumpCoreImage = coreImage;
         if (!_stereoNaturalRenderArmed) ApplyLiveSettings(DateTimeOffset.UtcNow, coreImage);
+        if (_desktopBinding is { } binding &&
+            (!_limitClassroomBackground || binding.Scene != scene ||
+             binding.Width != width || binding.Height != height || _stereoContinuousFailed))
+        {
+            RestoreDesktopBackground();
+        }
         string signature = $"{width}x{height}|{orientation}|{scene}";
         DateTimeOffset now = DateTimeOffset.UtcNow;
         bool captureM5Topology = ShouldCaptureM5Topology(scene);
@@ -5908,6 +5915,7 @@ internal sealed partial class MainThreadSampler
             orientationStable,
             m6WorldSurface,
             m6WorldSurfacePath);
+        UpdateDesktopBackground(coreImage, uiImage, scene, screenWidth, screenHeight);
 
         List<UiGraphicProbeRecord> graphics = new();
         IntPtr graphicClass = FindClass(uiImage, "UnityEngine.UI", "Graphic");
