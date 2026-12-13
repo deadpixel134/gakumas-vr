@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <NuGetAudit>false</NuGetAudit>
-    <Version>0.178.7</Version>
+    <Version>0.178.8</Version>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\GakumasVR.Core\GakumasVR.Core.csproj" />

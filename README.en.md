@@ -83,6 +83,10 @@ If pulling the trigger disturbs your aim, use **A** to click. By default, VR inp
 
 ## 4. Change settings
 
+In the desktop settings, use **Logs → Save logs** to turn logging on or off. Choose **Open log folder** to view the files in Explorer. Save your changes and restart the game.
+
+Logging defaults to OFF. On first use, only installations without a cleanup record clear old log files from this mod and disable logging. Your choice persists across updates. Settings and screenshots are kept. If an earlier version recorded cleanup or a decision to keep logs, both your existing logs and your ON/OFF choice are preserved.
+
 The full build includes hand display and settings for character contact, deformation, jiggle, haptics, and contact markers. **Read the notice to the end and agree in the Character contact tab before using contact features.** Consent is recorded once per user; reactions remain blocked before consent even with previously enabled settings. Responses can vary by character and outfit.
 
 Fully close the game, run the program below, save your changes, and start the game again.

@@ -1,14 +1,11 @@
-using System.Text.RegularExpressions;
-
 namespace GakumasVR.Core;
 
 // Installation-local preference, intentionally separate from imported/exported VR presets.
 public static class LogStorage
 {
     private static readonly object Sync = new();
-    private const string PolicyFile = "logging-policy-v1.txt";
+    private const string PolicyFile = "logging-policy-v2.txt";
     private const string EnabledFile = "logging-enabled.txt";
-    private static readonly Regex Capture = new(@"^v[0-9]+(?:\.[0-9]+)*-[A-Za-z0-9_-]+\.(bmp|png)$", RegexOptions.IgnoreCase);
 
     public static string LogDirectory(string gameRoot) => SafePath(gameRoot, "logs");
     private static string Config(string root) => SafePath(root, "config");
@@ -16,16 +13,28 @@ public static class LogStorage
     private static string SafePath(string root, string child)
     {
         string path = Path.GetFullPath(Path.Combine(root, "vrmod", child));
+        CheckParents(path);
+        return path;
+    }
+
+    private static void CheckParents(string path)
+    {
         for (DirectoryInfo? d = new(path); d is not null; d = d.Parent)
             if (d.Exists && (d.Attributes & FileAttributes.ReparsePoint) != 0)
                 throw new IOException("Log management does not follow directory links.");
-        return path;
     }
 
     private static void CheckFile(string path)
     {
         if (File.Exists(path) && (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
             throw new IOException("Log management does not follow file links.");
+    }
+
+    private static bool PreviouslyCompleted(string config)
+    {
+        string old = Path.Combine(config, "logging-policy-v1.txt");
+        CheckFile(old);
+        return File.Exists(old) && File.ReadAllText(old).Trim() == "complete";
     }
 
     public static bool IsEnabled(string root)
@@ -36,15 +45,15 @@ public static class LogStorage
             string marker = Path.Combine(config, PolicyFile);
             string enabled = Path.Combine(config, EnabledFile);
             CheckFile(marker); CheckFile(enabled);
-            return File.Exists(marker) && File.ReadAllText(marker).Trim() == "complete" &&
+            return (File.Exists(marker) ? File.ReadAllText(marker).Trim() == "complete" : PreviouslyCompleted(config)) &&
                 File.Exists(enabled) && File.ReadAllText(enabled).Trim() == "on";
         }
         catch { return false; }
     }
 
-    // Missing marker means an older installation, whose logging was unconditional.
+    // Honor completed v1 cleanup even when the updater runs before the UI.
     // Pending cleanup retries without resetting a subsequent user preference.
-    public static LogCleanupResult Initialize(string root)
+    public static LogCleanupResult Initialize(string root, bool installed = false)
     {
         lock (Sync)
         {
@@ -53,12 +62,34 @@ public static class LogStorage
             string marker = Path.Combine(config, PolicyFile);
             CheckFile(marker);
             if (File.Exists(marker) && File.ReadAllText(marker).Trim() == "complete") return new();
-            if (!File.Exists(marker))
+            if (PreviouslyCompleted(config))
+            {
+                WriteAtomic(marker, "complete");
+                return new();
+            }
+            if (!File.Exists(marker) || File.ReadAllText(marker).Trim() != "pending")
             {
                 WriteAtomic(Path.Combine(config, EnabledFile), "off");
                 WriteAtomic(marker, "pending");
             }
             LogCleanupResult result = Clear(root);
+            // Only the installed runtime/settings app may touch this user's legacy updater log.
+            if (installed)
+            {
+                string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                if (!string.IsNullOrEmpty(local))
+                {
+                    string dir = Path.Combine(local, "GakumasVR");
+                    string old = Path.Combine(dir, "update.log");
+                    if (File.Exists(old))
+                    {
+                        CheckParents(dir);
+                        CheckFile(old);
+                        File.Delete(old);
+                        result.Deleted++;
+                    }
+                }
+            }
             if (result.Failed == 0) WriteAtomic(marker, "complete");
             return result;
         }
@@ -80,11 +111,27 @@ public static class LogStorage
         string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
-            File.WriteAllText(temp, value);
+            using (var output = new StreamWriter(new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None)))
+                output.Write(value);
             if (File.Exists(path)) File.Replace(temp, path, null);
             else File.Move(temp, path);
         }
         finally { if (File.Exists(temp)) File.Delete(temp); }
+    }
+
+    public static void AppendUpdate(string root, string message)
+    {
+        try
+        {
+            if (!IsEnabled(root)) return;
+            string directory = LogDirectory(root);
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, "update.log");
+            CheckFile(path);
+            File.AppendAllText(path, $"[{DateTimeOffset.Now:O}] {message}{Environment.NewLine}");
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
     }
 
     public static IReadOnlyList<string> Files(string root)
@@ -92,8 +139,8 @@ public static class LogStorage
         string directory = LogDirectory(root);
         if (!Directory.Exists(directory)) return Array.Empty<string>();
         return Directory.GetFiles(directory, "*", SearchOption.TopDirectoryOnly)
-            .Where(path => Path.GetFileName(path).Equals("runtime-bootstrap.jsonl", StringComparison.OrdinalIgnoreCase) ||
-                Capture.IsMatch(Path.GetFileName(path)))
+            .Where(path => Path.GetFileName(path).Equals("update.log", StringComparison.OrdinalIgnoreCase) ||
+                Path.GetFileName(path).Equals("runtime-bootstrap.jsonl", StringComparison.OrdinalIgnoreCase))
             .Where(path => (File.GetAttributes(path) & FileAttributes.ReparsePoint) == 0).ToArray();
     }
 

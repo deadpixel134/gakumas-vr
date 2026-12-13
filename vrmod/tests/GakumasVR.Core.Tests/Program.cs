@@ -1397,6 +1397,30 @@ static void ContactRelease()
 
 static void LoggingMigration()
 {
+    foreach (string saved in new[] { "on", "off" })
+    {
+        string previous = Path.Combine(Path.GetTempPath(), "GakumasVR-history-" + Guid.NewGuid().ToString("N"));
+        string folder = LogStorage.LogDirectory(previous);
+        string oldConfig = Path.Combine(previous, "vrmod", "config");
+        Directory.CreateDirectory(oldConfig);
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(Path.Combine(oldConfig, "logging-policy-v1.txt"), "complete");
+        File.WriteAllText(Path.Combine(oldConfig, "logging-enabled.txt"), saved);
+        foreach (string file in new[] { "runtime-bootstrap.jsonl", "update.log" })
+            File.WriteAllText(Path.Combine(folder, file), "keep");
+        if (LogStorage.IsEnabled(previous) != (saved == "on")) throw new Exception("Old preference ignored");
+        for (int run = 0; run < 2; run++)
+        {
+            var inherited = LogStorage.Initialize(previous);
+            if (inherited.Deleted != 0 || inherited.Failed != 0 ||
+                File.ReadAllText(Path.Combine(oldConfig, "logging-enabled.txt")) != saved ||
+                LogStorage.IsEnabled(previous) != (saved == "on") ||
+                File.ReadAllText(Path.Combine(folder, "runtime-bootstrap.jsonl")) != "keep" ||
+                File.ReadAllText(Path.Combine(folder, "update.log")) != "keep")
+                throw new Exception("Existing log history reset");
+        }
+        Directory.Delete(previous, true);
+    }
     string root = Path.Combine(Path.GetTempPath(), "GakumasVR-logging-" + Guid.NewGuid().ToString("N"));
     string logs = LogStorage.LogDirectory(root);
     Directory.CreateDirectory(logs);
@@ -1410,15 +1434,21 @@ static void LoggingMigration()
     File.WriteAllText(Path.Combine(config, "logging-enabled.txt"), "on");
     if (LogStorage.IsEnabled(root)) throw new Exception("Unmigrated logs enabled");
     var result = LogStorage.Initialize(root);
-    if (result.Deleted != 2 || result.Failed != 0 || LogStorage.IsEnabled(root)) throw new Exception("Migration failed");
+    if (result.Deleted != 1 || result.Failed != 0 || LogStorage.IsEnabled(root)) throw new Exception("Migration failed");
     if (File.ReadAllText(Path.Combine(config, "settings.json")) != "settings sentinel" ||
+        !File.Exists(Path.Combine(logs, "v0.178.0-ui-natural-capture.bmp")) ||
         !File.Exists(Path.Combine(logs, "user-notes.txt")) || !File.Exists(Path.Combine(nested, "runtime-bootstrap.jsonl")))
         throw new Exception("Unrelated data changed");
     LogStorage.SetEnabled(root, true);
     File.WriteAllText(Path.Combine(logs, "runtime-bootstrap.jsonl"), "new log");
     if (LogStorage.Initialize(root).Deleted != 0 || !LogStorage.IsEnabled(root)) throw new Exception("Migration repeated");
     if (LogStorage.Clear(root).Deleted != 1 || !LogStorage.IsEnabled(root)) throw new Exception("Manual cleanup changed preference");
+    LogStorage.AppendUpdate(root, "written");
+    string update = Path.Combine(logs, "update.log");
+    if (!File.Exists(update)) throw new Exception("Updater ignored opt-in");
     LogStorage.SetEnabled(root, false);
+    LogStorage.AppendUpdate(root, "must not appear");
+    if (File.ReadAllText(update).Contains("must not appear")) throw new Exception("Updater ignored opt-out");
     if (LogStorage.IsEnabled(root)) throw new Exception("Disable failed");
     Directory.Delete(root, true);
 }

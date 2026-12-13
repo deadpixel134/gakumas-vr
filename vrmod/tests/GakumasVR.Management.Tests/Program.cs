@@ -11,7 +11,7 @@ List<(string Name, Action Test)> tests = new()
     ("Release notes select the GUI language and fall back to English", ReleaseNotesLanguages),
     ("Release notes are plain text bounded to five short items", ReleaseNotesBounds),
     ("Release notes accept missing bodies and ignore code and comments", ReleaseNotesMissing),
-    ("Installer migrates logging once and preserves later choices", InstallerLogging),
+    ("First launch migrates logging after install and preserves later choices", InstallerLogging),
     ("Install and uninstall preserve settings and prior collisions", InstallAndUninstall),
     ("Upgrade rollback restores the previous managed version", UpgradeRollback),
     ("Localify paths are rejected and existing files survive", LocalifyProtection),
@@ -336,6 +336,8 @@ static void InstallerLogging()
     InstallationEngine engine = new();
     engine.Install(fixture.GameRoot, package);
     False(GakumasVR.Core.LogStorage.IsEnabled(fixture.GameRoot));
+    True(File.Exists(Path.Combine(fixture.GameRoot, "vrmod/logs/runtime-bootstrap.jsonl")));
+    GakumasVR.Core.LogStorage.Initialize(fixture.GameRoot);
     False(File.Exists(Path.Combine(fixture.GameRoot, "vrmod/logs/runtime-bootstrap.jsonl")));
     GakumasVR.Core.LogStorage.SetEnabled(fixture.GameRoot, true);
     fixture.WriteGameFile("vrmod/logs/runtime-bootstrap.jsonl", "new log");

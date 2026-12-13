@@ -47,7 +47,7 @@ internal sealed partial class MainForm
     private void LoadLogging()
     {
         RequireLogGameRoot();
-        if (!UpdateService.IsGameRunning()) LogStorage.Initialize(_gameRoot.Text);
+        if (!UpdateService.IsGameRunning()) LogStorage.Initialize(_gameRoot.Text, installed: true);
         _saveLogs.Checked = LogStorage.IsEnabled(_gameRoot.Text);
         RefreshLogSummary();
     }
