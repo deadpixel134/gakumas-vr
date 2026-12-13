@@ -8,6 +8,16 @@ using GakumasVR.Core;
 string output = Path.GetFullPath(args.Length > 0 ? args[0] : Path.Combine("vrmod", "test-output", "runtime-settings"));
 Directory.CreateDirectory(output);
 int failed = 0, executed = 0;
+Run("Eye copy reuse requires a completed pair and both unchanged swapchains", () =>
+{
+    var a = new SubmittedEyePair(3, 4200, (IntPtr)12, (IntPtr)13);
+    if (!a.CanReuse(a) || default(SubmittedEyePair).CanReuse(default) ||
+        a.CanReuse(a with { Sequence = 4 }) || a.CanReuse(a with { Timestamp = 4201 }) ||
+        a.CanReuse(a with { Left = (IntPtr)42 }) || a.CanReuse(a with { Right = (IntPtr)43 }))
+        throw new InvalidOperationException("stale stereo images");
+    var unset = a with { Sequence = 0 };
+    if (unset.CanReuse(unset)) throw new InvalidOperationException("unknown pair");
+});
 Run("Desktop background is limited only for oversized matching classroom surfaces", () =>
 {
     const string home = "env_3d_home_classroom-01-00-noon";

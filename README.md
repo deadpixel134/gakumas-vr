@@ -121,6 +121,8 @@ Try **Match window resolution** first if someone is watching the PC screen. Choo
 
 We measured fresh stereo pairs, excluding repeats, in the daytime classroom on one RTX 5070 Ti with XR-Toolkit at a simulated 90 Hz and 1336×1432 per eye. We compared the first two rows in one run at 1081×1920. The last row comes from a separate run of the release package at 1080×1920. We did not measure display FPS on a physical headset. Results vary by PC and scene.
 
+**Nighttime classroom at a virtual 120 Hz** — With the v0.178.9 optimization in a pre-release build, **Window size, every other frame** raised new stereo pairs from 54.07 to 59.45 per second (about 10%). At unchanged settings, the optimization reduced copies from 119.99 to 54.03 pairs per second compared with v0.178.8. The rate of new pairs held steady at 54.06 and 54.07 per second.
+
 ## Uninstall or roll back
 
 Close the game, run `GakumasVR.Installer.exe` from the release folder, select the game directory, and choose **Uninstall** or the available **Rollback** action.
