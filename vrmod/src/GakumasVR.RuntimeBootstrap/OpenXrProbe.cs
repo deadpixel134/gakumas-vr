@@ -85,6 +85,14 @@ internal sealed class OpenXrProbeResult
     public int FrameLoopResult { get; init; }
 }
 
+// A completed projection identifies the exact published pair and its
+// swapchains. The timestamp alone is insufficient across camera changes.
+internal readonly record struct SubmittedEyePair(long Sequence, long Timestamp, IntPtr Left, IntPtr Right)
+{
+    internal bool CanReuse(SubmittedEyePair current) =>
+        Sequence > 0 && Timestamp > 0 && Left != IntPtr.Zero && Right != IntPtr.Zero && this == current;
+}
+
 [SupportedOSPlatform("windows")]
 internal static partial class OpenXrProbe
 {
@@ -580,6 +588,7 @@ internal static partial class OpenXrProbe
         EyeSwapchainResources? leftEyePanel = null;
         EyeSwapchainResources? rightEyePanel = null;
         long lastSubmittedPair = 0;
+        SubmittedEyePair releasedPair = default;
         bool queuedEyeWork = false;
         void DrainEyes()
         {
@@ -1007,6 +1016,7 @@ internal static partial class OpenXrProbe
                         latestRightView);
                 bool submittedWorldStereo = false;
                 long pendingPair = 0;
+                SubmittedEyePair pendingImages = default;
                 bool rawHandPanelEligible = controllerFrame.PanelEnabled && handPanelInView;
                 if (controllerFrame.PanelEnabled && !rawHandPanelEligible)
                 {
@@ -1581,6 +1591,7 @@ internal static partial class OpenXrProbe
                             if (leftEyePanel is null || !leftEyePanel.Matches(leftDescription))
                             {
                                 frameLoopStage = "recreate-left-eye-swapchain";
+                                releasedPair = default;
                                 DrainEyes();
                                 EyeSwapchainResources replacement = CreateEyeSwapchainResources(
                                     session,
@@ -1595,6 +1606,7 @@ internal static partial class OpenXrProbe
                             if (rightEyePanel is null || !rightEyePanel.Matches(rightDescription))
                             {
                                 frameLoopStage = "recreate-right-eye-swapchain";
+                                releasedPair = default;
                                 DrainEyes();
                                 EyeSwapchainResources replacement = CreateEyeSwapchainResources(
                                     session,
@@ -1607,23 +1619,32 @@ internal static partial class OpenXrProbe
                                 rightEyePanel = replacement;
                             }
 
-                            verticalBlitter ??= new D3D11VerticalBlitter(device);
+                            pendingImages = new SubmittedEyePair(
+                                stereoTextures.Sequence, stereoTextures.PublishedTimestamp,
+                                leftEyePanel.Swapchain, rightEyePanel.Swapchain);
                             long stereoCopyStartedTimestamp = Stopwatch.GetTimestamp();
-                            frameLoopStage = "copy-stereo-pair";
-                            queuedEyeWork = true;
-                            long stereoGpuWaitDurationTicks =
-                                CopyStereoPairToSwapchains(
-                                context,
-                                leftEyePanel,
-                                stereoTextures.LeftTexture,
-                                leftDescription,
-                                rightEyePanel,
-                                stereoTextures.RightTexture,
-                                rightDescription,
-                                verticalBlitter,
-                                acquireImage,
-                                waitImage,
-                                releaseImage);
+                            long stereoGpuWaitDurationTicks = 0;
+                            // OpenXR keeps the most recently released images available.
+                            // Rebuild views, panel and pointer layers on every XR frame.
+                            if (!releasedPair.CanReuse(pendingImages))
+                            {
+                                releasedPair = default;
+                                verticalBlitter ??= new D3D11VerticalBlitter(device);
+                                frameLoopStage = "copy-stereo-pair";
+                                queuedEyeWork = true;
+                                stereoGpuWaitDurationTicks = CopyStereoPairToSwapchains(
+                                    context,
+                                    leftEyePanel,
+                                    stereoTextures.LeftTexture,
+                                    leftDescription,
+                                    rightEyePanel,
+                                    stereoTextures.RightTexture,
+                                    rightDescription,
+                                    verticalBlitter,
+                                    acquireImage,
+                                    waitImage,
+                                    releaseImage);
+                            }
                             StereoPerformanceTelemetry.RecordOpenXrStereoSubmission(
                                 stereoTextures.PublishedTimestamp,
                                 Stopwatch.GetTimestamp() - stereoCopyStartedTimestamp,
@@ -1755,6 +1776,9 @@ internal static partial class OpenXrProbe
                 {
                     break;
                 }
+                // Commit only after successful EndFrame. A panel-only frame
+                // invalidates reuse until the next complete stereo submission.
+                releasedPair = pendingPair > 0 ? pendingImages : default;
                 if (pendingPair > 0)
                 {
                     StereoPerformanceTelemetry.RecordDisplayedPair(pendingPair != lastSubmittedPair);
