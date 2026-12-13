@@ -7,6 +7,8 @@ public static class VrSettingsText
     private static readonly IReadOnlyDictionary<string, string> Labels = new Dictionary<string, string>
     {
         ["Runtime.Enabled"] = "RuntimeEnabled",
+        ["Render.LimitClassroomBackground"] = "LimitClassroomBackground",
+        ["Render.HalfRateClassroomBackground"] = "HalfRateClassroomBackground",
         ["Render.EyeRenderScale"] = "EyeScale", ["Render.WorldEyeOffsetScale"] = "WorldEyeScale", ["Render.VisualEffectMode"] = "VfxMode",
         ["Render.ManualVisualEffects.PostProcessingEnabled"] = "VfxPostProcessing", ["Render.ManualVisualEffects.VlBloomEnabled"] = "VfxVlBloom",
         ["Render.ManualVisualEffects.VlBloomIntensityScale"] = "VfxVlBloomIntensity", ["Render.ManualVisualEffects.VlBloomDiffusion"] = "VfxVlBloomDiffusion",

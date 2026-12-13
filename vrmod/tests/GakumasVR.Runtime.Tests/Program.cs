@@ -8,6 +8,59 @@ using GakumasVR.Core;
 string output = Path.GetFullPath(args.Length > 0 ? args[0] : Path.Combine("vrmod", "test-output", "runtime-settings"));
 Directory.CreateDirectory(output);
 int failed = 0, executed = 0;
+Run("Desktop background is limited only for oversized matching classroom surfaces", () =>
+{
+    const string home = "env_3d_home_classroom-01-00-noon";
+    const string path = "Home/3dTargetImage";
+    if (!MainThreadSampler.CanLimitClassroomBackground(home, path, 1007, 1353, 2858, 3840) ||
+        !MainThreadSampler.CanLimitClassroomBackground(home, path, 1080, 1920, 2160, 3840) ||
+        MainThreadSampler.CanLimitClassroomBackground(home, path, 1080, 1920, 1080, 1920) ||
+        MainThreadSampler.CanLimitClassroomBackground(home, path, 1080, 1920, 3840, 2160) ||
+        MainThreadSampler.CanLimitClassroomBackground(home, "Home/UI", 1080, 1920, 2160, 3840) ||
+        MainThreadSampler.CanLimitClassroomBackground("env_3d_live_01", path, 1080, 1920, 2160, 3840) ||
+        MainThreadSampler.CanLimitClassroomBackground(home, path, 0, 0, 2160, 3840))
+        throw new InvalidOperationException("Unexpected desktop target eligibility");
+});
+Run("Desktop background defaults off and survives settings validation", () =>
+{
+    var original = VrSettings.CreateApprovedDefaults();
+    var editor = new VrSettingsEditor(original);
+    int index = editor.Entries.ToList().FindIndex(entry => entry.Path == "Render.LimitClassroomBackground");
+    editor.Change(index, 1);
+    if (original.Render.LimitClassroomBackground ||
+        !new VrSettingsEditor(editor.Draft).Draft.Render.LimitClassroomBackground)
+        throw new InvalidOperationException("Desktop option not retained");
+});
+Run("Classroom refresh is opt-in and independent of the legacy background setting", () =>
+{
+    var original = VrSettings.CreateApprovedDefaults();
+    var editor = new VrSettingsEditor(original);
+    int index = editor.Entries.ToList().FindIndex(e => e.Path == "Render.HalfRateClassroomBackground");
+    if (index < 0 || original.Render.HalfRateClassroomBackground)
+        throw new InvalidOperationException("Unexpected background refresh default");
+    editor.Change(index, 1);
+    var saved = new VrSettingsEditor(editor.Draft).Draft.Render;
+    if (!saved.HalfRateClassroomBackground || saved.LimitClassroomBackground ||
+        saved.EyeRenderScale != original.Render.EyeRenderScale || original.Render.HalfRateClassroomBackground)
+        throw new InvalidOperationException("Background refresh changed unrelated settings");
+});
+Run("Alternate desktop frames resume before another pause and stop when stereo is lost", () =>
+{
+    bool paused = false;
+    int skipped = 0;
+    for (int frame = 0; frame < 12; frame++)
+    {
+        paused = MainThreadSampler.ShouldPauseDesktop(true, false, true, paused, true);
+        if (paused) skipped++;
+        if (MainThreadSampler.ShouldPauseDesktop(true, false, false, paused, true))
+            throw new InvalidOperationException("Repeated callback changed desktop state");
+    }
+    if (skipped != 6 || paused ||
+        MainThreadSampler.ShouldPauseDesktop(false, false, true, false, true) ||
+        MainThreadSampler.ShouldPauseDesktop(true, false, true, false, false) ||
+        MainThreadSampler.ShouldPauseDesktop(true, true, true, false, true))
+        throw new InvalidOperationException("Unsafe desktop pause");
+});
 Run("Disabled logging creates no files or captures and I/O failure is nonfatal", () =>
 {
     string folder = Path.Combine(output, "logging-" + Guid.NewGuid().ToString("N"));

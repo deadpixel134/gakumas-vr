@@ -103,6 +103,20 @@ Select **Korean, English, or Japanese** at the top.
 
 Selecting the left hand for movement assigns view turning to the right stick. The default movement speed is 1.95m/s, and snap angles of 15° / 30° / 45° / 60° are available. See [Usage and controls](docs/en/USAGE.md) for details.
 
+### Classroom graphics and performance
+
+Starting with v0.178.7, open **VR / Rendering** in the settings app to reduce the load of rendering the classroom on the PC. Both options are off by default. Choose one, select **Save**, then restart the game.
+
+| VR / Rendering setting | Fresh stereo pairs/s | Gain over default | Effect on the PC display |
+|---|---:|---:|---|
+| Both options off | 43.56 | Baseline | Original background quality and refresh rate |
+| PC classroom background → **Match window resolution** | 46.93 | +7.7% | Updates every frame. Background edges may look rougher. |
+| PC classroom refresh → **Window size, every other frame** | **51.60** | **≈ +18.5%** | Includes the window resolution limit. Background motion may look less smooth. |
+
+Try **Match window resolution** first if someone is watching the PC screen. Choose **Window size, every other frame** for the highest measured VR frame rate. Both options apply only when the home classroom renders a 3D background larger than the PC window. Per-eye resolution and UI updates stay unchanged.
+
+We measured fresh stereo pairs, excluding repeats, in the daytime classroom on one RTX 5070 Ti with XR-Toolkit at a simulated 90 Hz and 1336×1432 per eye. We compared the first two rows in one run at 1081×1920. The last row comes from a separate run of the release package at 1080×1920. We did not measure display FPS on a physical headset. Results vary by PC and scene.
+
 ## Uninstall or roll back
 
 Close the game, run `GakumasVR.Installer.exe` from the release folder, select the game directory, and choose **Uninstall** or the available **Rollback** action.

@@ -312,6 +312,8 @@ internal sealed partial class MainThreadSampler
         _stereoVisualEffectMode = settings.Render.VisualEffectMode;
         _manualVisualEffects = settings.Render.ManualVisualEffects;
         _stereoRenderResolutionScale = settings.Render.EyeRenderScale;
+        _halfRateClassroomBackground = settings.Render.HalfRateClassroomBackground;
+        _limitClassroomBackground = settings.Render.LimitClassroomBackground || _halfRateClassroomBackground;
         _stereoWorldEyeOffsetScale = settings.Render.WorldEyeOffsetScale;
         _liveSpatialProfile = settings.Spatial.Live;
         _nonLiveSpatialProfile = settings.Spatial.NonLive;
@@ -388,19 +390,24 @@ internal sealed partial class MainThreadSampler
 
         try
         {
-            if (frameCount != _lastStereoPumpFrameCount)
+            bool newFrame = frameCount != _lastStereoPumpFrameCount;
+            bool wasPaused = _pausedDesktop != null;
+            if (newFrame)
             {
                 _lastStereoPumpFrameCount = frameCount;
+                if (wasPaused) ResumeDesktopCamera();
                 TryPumpStereo();
             }
 
             long now = Environment.TickCount64;
             long previous = Interlocked.Read(ref _lastSampleMilliseconds);
-            if (now - previous >= 100 &&
+            // A failed resume must not stall camera discovery or scene retirement.
+            if ((_pausedDesktop == null || _desktopCadenceFailed) && now - previous >= 100 &&
                 Interlocked.CompareExchange(ref _lastSampleMilliseconds, now, previous) == previous)
             {
                 TryCapture();
             }
+            if (newFrame && _halfRateClassroomBackground) PauseDesktopForFrame(newFrame, wasPaused);
         }
         catch (Exception exception)
         {
@@ -430,6 +437,12 @@ internal sealed partial class MainThreadSampler
         string scene = InvokeSceneName(coreImage);
         _stereoPumpCoreImage = coreImage;
         if (!_stereoNaturalRenderArmed) ApplyLiveSettings(DateTimeOffset.UtcNow, coreImage);
+        if (_desktopBinding is { } binding &&
+            (!_limitClassroomBackground || binding.Scene != scene ||
+             binding.Width != width || binding.Height != height || _stereoContinuousFailed))
+        {
+            RestoreDesktopBackground();
+        }
         string signature = $"{width}x{height}|{orientation}|{scene}";
         DateTimeOffset now = DateTimeOffset.UtcNow;
         bool captureM5Topology = ShouldCaptureM5Topology(scene);
@@ -5908,6 +5921,7 @@ internal sealed partial class MainThreadSampler
             orientationStable,
             m6WorldSurface,
             m6WorldSurfacePath);
+        UpdateDesktopBackground(coreImage, uiImage, scene, screenWidth, screenHeight);
 
         List<UiGraphicProbeRecord> graphics = new();
         IntPtr graphicClass = FindClass(uiImage, "UnityEngine.UI", "Graphic");
