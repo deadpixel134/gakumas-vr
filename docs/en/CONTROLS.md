@@ -2,12 +2,9 @@
 
 # Gakumas VR controls
 
-This guide uses the v0.178.10 defaults and **Meta Quest 3 Touch Plus controllers**. Controller artwork comes from [Meta Quest Hardware Art 1.8](https://developers.meta.com/vr/downloads/package/oculus-controller-art/). See the [original artwork, source, and terms](../images/meta-quest-touch-plus/SOURCE.md).
+This guide uses the v0.178.13 defaults and **Meta Quest 3 Touch Plus controllers**. Controller artwork comes from [Meta Quest Hardware Art 1.8](https://developers.meta.com/vr/downloads/package/oculus-controller-art/). See the [original artwork, source, and terms](../images/meta-quest-touch-plus/SOURCE.md).
 
-<table>
-<tr><th width="240">Left stick · Move</th><th width="240">Right stick · Turn and tilt</th></tr>
-<tr><td colspan="2" align="center"><img width="440" src="../images/meta-quest-touch-plus/Quest_03.png" alt="Meta Quest 3 Touch Plus controllers"></td></tr>
-</table>
+![Default controller layout](../images/vr-default-en.png)
 
 Updates keep your saved movement hand. [Diagram for right-stick movement (previous default)](../images/vr-controls-en.png)
 
