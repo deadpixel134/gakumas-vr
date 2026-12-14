@@ -88,6 +88,12 @@ Left-stick movement follows your current view direction. Looking up or down whil
 
 If pulling the trigger disturbs your aim, use **A** to click. By default, VR input is sent only while the game window is in the foreground. You can also use the mouse. Direct touch and thumbstick scrolling are unsupported.
 
+### Change settings in the headset
+
+1. Hold **Grip on the panel hand for 0.8 seconds**. Point with the other hand and select with Trigger or A (X for a left-hand pointer). The on-screen A and B buttons at the top are post-processing presets.
+2. Choose **Apply** to try the changes in this session. Choose **Save** to keep them for future sessions. Items marked for the next launch or session take effect then.
+3. Select **Close** or press B (Y for a left-hand pointer) to discard unapplied changes. While the menu is open, controller input stays in the menu.
+
 ## 4. Change settings
 
 In the desktop settings, use **Logs → Save logs** to turn logging on or off. Choose **Open log folder** to view the files in Explorer. Save your changes and restart the game.
