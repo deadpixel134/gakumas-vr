@@ -4,10 +4,7 @@
 
 v0.178.10のデフォルト設定と**Meta Quest 3のTouch Plusコントローラー**に基づくガイドです。図には[Meta公式Hardware Art 1.8](https://developers.meta.com/vr/downloads/package/oculus-controller-art/)を使用しています。[元画像・出典・使用条件](../images/meta-quest-touch-plus/SOURCE.md)も確認できます。
 
-<table>
-<tr><th width="240">左スティック · 移動</th><th width="240">右スティック · 視点を左右・上下に回転</th></tr>
-<tr><td colspan="2" align="center"><img width="440" src="../images/meta-quest-touch-plus/Quest_03.png" alt="Meta Quest 3 Touch Plusコントローラー"></td></tr>
-</table>
+![初期設定の操作図](../images/vr-default-ja.png)
 
 更新時は保存済みの移動側を維持します。 [右スティックで移動する場合の操作図（従来の初期設定）](../images/vr-controls-ja.png)
 

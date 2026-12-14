@@ -2,12 +2,9 @@
 
 # Gakumas VR 컨트롤 안내
 
-v0.178.10 기본 설정과 **Meta Quest 3의 Touch Plus 컨트롤러**를 기준으로 합니다. 아래 컨트롤러 그림은 [Meta 공식 Hardware Art 1.8](https://developers.meta.com/vr/downloads/package/oculus-controller-art/)을 사용했습니다. [원본·출처·사용 조건](../images/meta-quest-touch-plus/SOURCE.md)을 확인할 수 있습니다.
+v0.178.13 기본 설정과 **Meta Quest 3의 Touch Plus 컨트롤러**를 기준으로 합니다. 아래 컨트롤러 그림은 [Meta 공식 Hardware Art 1.8](https://developers.meta.com/vr/downloads/package/oculus-controller-art/)을 사용했습니다. [원본·출처·사용 조건](../images/meta-quest-touch-plus/SOURCE.md)을 확인할 수 있습니다.
 
-<table>
-<tr><th width="240">왼쪽 스틱 · 이동</th><th width="240">오른쪽 스틱 · 시야 회전과 기울기</th></tr>
-<tr><td colspan="2" align="center"><img width="440" src="../images/meta-quest-touch-plus/Quest_03.png" alt="Meta Quest 3 Touch Plus 컨트롤러"></td></tr>
-</table>
+![기본 조작 그림](../images/vr-default-ko.png)
 
 업데이트 시 기존에 저장한 이동 손을 유지합니다. [오른쪽 스틱 이동을 사용하는 경우의 조작 그림(이전 기본값)](../images/vr-controls-ko.png)
 

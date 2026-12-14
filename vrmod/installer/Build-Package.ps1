@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidatePattern('^\d+\.\d+\.\d+(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?$')]
-    [string]$Version = '0.178.12',
+    [string]$Version = '0.178.13',
     [string]$OutputRoot,
     [switch]$LocalContact
 )
@@ -102,6 +102,9 @@ $guideDocs = Join-Path $packageRoot 'docs'
 [System.IO.File]::Copy((Join-Path $repositoryRoot 'docs\CONTROLLER-GUIDE.md'), (Join-Path $guideDocs 'CONTROLLER-GUIDE.md'), $true)
 Copy-Item -LiteralPath (Join-Path $repositoryRoot 'docs\images') -Destination (Join-Path $guideDocs 'images') -Recurse
 foreach ($language in @('ko', 'en', 'ja')) {
+    $summaryDirectory = Join-Path $guideDocs 'controls'
+    [System.IO.Directory]::CreateDirectory($summaryDirectory) | Out-Null
+    Copy-Item -LiteralPath "$repositoryRoot/docs/controls/$language.md" -Destination $summaryDirectory
     $languageDirectory = Join-Path $guideDocs $language
     [System.IO.Directory]::CreateDirectory($languageDirectory) | Out-Null
     $guideText = [System.IO.File]::ReadAllText((Join-Path $repositoryRoot "docs\$language\CONTROLS.md"))

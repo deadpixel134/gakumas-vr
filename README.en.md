@@ -58,41 +58,51 @@ These steps use the hardware-tested Virtual Desktop / VDXR path.
 
 Launch through the **desktop DMM launcher instead of Virtual Desktop's Games tab**. SteamVR does not need to be running for this path.
 
-## 3. Learn the display and controls
+## 3. Controller guide
+
+<!-- controller-guide:start -->
+
+![Gakumas VR · Default controller layout](docs/images/vr-default-en.png)
+
+### Default controls
+
+If you changed hands or buttons, use your saved bindings.
+
+| Hand | Default input | Action |
+|---|---|---|
+| Left | Tilt stick | Move the viewpoint |
+| Left | Press stick | Recenter the view |
+| Left | Tap and release Grip | Show or hide the panel |
+| Left | Hold Grip for 0.8 s | Open or close VR settings |
+| Right | Tilt stick | Turn in 30° steps |
+| Right | Press stick | Toggle camera follow |
+| Right | Hold Grip and move hand | Drag the world to fine-tune position |
+| Right | Point at the panel | Aim the pointer |
+| Right | Trigger or A | Select · Hold and move to drag |
+| Right | B | Go back |
+
+### VR settings panel
+
+1. Hold **Grip on the panel hand for 0.8 seconds** to open VR settings. A short press toggles the auxiliary panel on release.
+2. Point with the opposite hand and select with Trigger or A. Use **Previous / Next** to change pages and **− / +** to adjust values.
+3. Choose **Apply** to try the changes in this session. Choose **Save** to keep them for future sessions. Items marked for the next launch or session take effect then.
+4. Select **Close** or press B (Y for a left-hand pointer) to discard unapplied changes. While the menu is open, controller input stays in the menu.
+
+### Special controls
+
+The on-screen **A / B** buttons at the top select post-processing presets. With a left-hand pointer, use X to select and Y to go back.
 
 Supported **3D scenes**, including Live, Home, and Communications, appear in **stereo VR**. **2D screens**, such as menus, automatically appear on a flat panel in front of you. The display switches with the scene.
 
 To use the game UI in a 3D scene, **press the left Grip to show the auxiliary panel**, bring your left hand into view, then point and click with the right controller. This panel starts off and is visible only while your left hand is in view. The front panel used for 2D screens appears automatically and cannot be hidden with Grip.
 
-<table>
-<tr><th width="240">Left stick · Move</th><th width="240">Right stick · Turn and tilt</th></tr>
-<tr><td colspan="2" align="center"><img width="440" src="docs/images/meta-quest-touch-plus/Quest_03.png" alt="Meta Quest 3 Touch Plus controllers"></td></tr>
-</table>
-
-Updates keep your saved movement hand. [Diagram for right-stick movement (previous default)](docs/images/vr-controls-en.png) · [Full controls guide](docs/en/CONTROLS.md)
-
-| Action | Default input |
-|---|---|
-| Aim at the panel | Point with the right controller |
-| Click / hold and drag | A button or right trigger |
-| Back | B button (`Esc`) |
-| Move in 3D | Left thumbstick |
-| World grip movement / fine positioning | Hold right Grip and move your hand |
-| Turn the view | Right thumbstick — 30° snap by default |
-| Recenter the viewpoint | Click the left thumbstick |
-| Toggle game camera follow / fixed viewpoint | Click the right thumbstick |
-| Show / hide the 3D auxiliary panel | Press and release left Grip quickly |
-| Open / close in-headset VR settings | Hold left Grip for about 0.8 seconds |
-
 Left-stick movement follows your current view direction. Looking up or down while moving forward makes you ascend or descend. **For vertical movement or fine positioning, use world grip with the right Grip.** Hold right Grip and move your hand to move the viewpoint in the opposite direction. Release Grip to keep that position. Live uses 6DoF head position and rotation by default, with a viewpoint independent of the game's direction camera.
 
 If pulling the trigger disturbs your aim, use **A** to click. By default, VR input is sent only while the game window is in the foreground. You can also use the mouse. Direct touch and thumbstick scrolling are unsupported.
 
-### Change settings in the headset
+<!-- controller-guide:end -->
 
-1. Hold **Grip on the panel hand for 0.8 seconds**. Point with the other hand and select with Trigger or A (X for a left-hand pointer). The on-screen A and B buttons at the top are post-processing presets.
-2. Choose **Apply** to try the changes in this session. Choose **Save** to keep them for future sessions. Items marked for the next launch or session take effect then.
-3. Select **Close** or press B (Y for a left-hand pointer) to discard unapplied changes. While the menu is open, controller input stays in the menu.
+Updates keep your saved movement hand. [Diagram for right-stick movement (previous default)](docs/images/vr-controls-en.png) · [Full controls guide](docs/en/CONTROLS.md)
 
 ## 4. Change settings
 

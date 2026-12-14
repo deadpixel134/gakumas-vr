@@ -58,6 +58,8 @@ Assert-True (Test-Path -LiteralPath $payload -PathType Container) 'payload direc
 Assert-True (Test-Path -LiteralPath $installScript -PathType Leaf) 'PowerShell installer is missing.'
 Assert-True (Test-Path -LiteralPath $uninstallScript -PathType Leaf) 'PowerShell uninstaller is missing.'
 foreach ($document in @('docs/CONTROLLER-GUIDE.md', 'docs/ko/CONTROLS.md', 'docs/en/CONTROLS.md', 'docs/ja/CONTROLS.md',
+    'docs/controls/ko.md', 'docs/controls/en.md', 'docs/controls/ja.md',
+    'docs/images/vr-default-ko.png', 'docs/images/vr-default-en.png', 'docs/images/vr-default-ja.png',
     'docs/images/vr-controls-ko.png', 'docs/images/vr-controls-en.png', 'docs/images/vr-controls-ja.png',
     'docs/images/meta-quest-touch-plus/Quest_03.png', 'docs/images/meta-quest-touch-plus/SOURCE.md',
     'docs/images/meta-quest-touch-plus/Oculus lineart attribution.txt')) {

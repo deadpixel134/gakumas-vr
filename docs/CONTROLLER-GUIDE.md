@@ -1,6 +1,8 @@
 # Meta Quest 3 / Touch Plus — Gakumas VR controls
 
-## [English](en/CONTROLS.md) | [한국어](ko/CONTROLS.md) | [日本語](ja/CONTROLS.md)
+## [English](controls/en.md) | [한국어](controls/ko.md) | [日本語](controls/ja.md)
+
+[Detailed guide](en/CONTROLS.md) · [상세 조작](ko/CONTROLS.md) · [詳しい操作](ja/CONTROLS.md)
 
 From v0.178.10 the left stick moves and the right stick turns the view. The language guides above show these defaults. Updates keep the saved movement hand. The diagrams below apply to right-stick movement.
 
