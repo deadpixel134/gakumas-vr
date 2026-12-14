@@ -434,7 +434,7 @@ internal sealed partial class MainForm : Form
         PanelToggleBinding toggle = Selected(_toggle, PanelToggleBinding.Grip);
         FaceButtonBinding primary = Selected(_primary, FaceButtonBinding.Primary);
         FaceButtonBinding back = Selected(_back, FaceButtonBinding.Secondary);
-        VrHand locomotionHand = Selected(_locomotionHand, VrHand.Right);
+        VrHand locomotionHand = Selected(_locomotionHand, VrTrackingSettings.DefaultLocomotionHand);
         VrViewTurnMode viewTurnMode = Selected(_viewTurnMode, VrViewTurnMode.Snap);
         int viewSnapAngle = Selected(_viewSnapAngle, 30);
         string vfx = Selected(_vfx, VrVisualEffectModes.Approved);
@@ -695,7 +695,7 @@ internal sealed partial class MainForm : Form
                 ContactBodyRadiusMeters = (float)_contactBodyRadiusMeters.Value,
                 ContactHandHoldSeconds = (float)_contactHandHoldSeconds.Value,
 #endif
-                LocomotionHand = Selected(_locomotionHand, VrHand.Right),
+                LocomotionHand = Selected(_locomotionHand, VrTrackingSettings.DefaultLocomotionHand),
                 LocomotionSpeed = (float)_locomotionSpeed.Value,
                 ViewTurnMode = Selected(_viewTurnMode, VrViewTurnMode.Snap),
                 ViewTurnSpeed = (float)_viewTurnSpeed.Value,

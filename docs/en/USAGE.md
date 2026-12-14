@@ -13,15 +13,15 @@
 
 ## Default controls
 
-See the [VR controls guide](CONTROLS.md) for the complete v0.178.4 bindings and a controller diagram.
+See the [VR controls guide](CONTROLS.md) for the complete v0.178.10 bindings and a controller diagram.
 
 | Action | Default input |
 |---|---|
 | Aim cursor | Right controller aim ray |
 | Click or hold-drag | A button or right Trigger |
 | Back | B button (`Esc`) |
-| 3D movement | Right Thumbstick, including current view pitch |
-| View turning | Left Thumbstick, 30° snap by default |
+| 3D movement | Left Thumbstick, including current view pitch |
+| View turning | Right Thumbstick, 30° snap by default |
 | Toggle 3D auxiliary panel | Press and release the left Grip quickly |
 | World Grip / vertical or fine movement | Hold right Grip and move your hand |
 | Recenter | Click the left stick |
@@ -52,7 +52,7 @@ After installation, run `game directory\vrmod\tools\GakumasVR.Configurator.exe`.
 - **Panel:** panel/pointer hands, initial state, placement, size, rotation, viewer-facing behavior, and toggle binding
 - **Input:** click/back buttons, trigger click, movement hand and speed, snap/smooth turning, snap angle, and game-focus requirement
 
-Live 6DoF is enabled by default and uses an entry anchor independent of the live direction camera. The movement hand defaults to right, movement speed defaults to 1.95m/s, and the opposite left hand turns the view. Changing the movement hand swaps both roles. The default snap step is 30°, with 15°/30°/45°/60° available. Stick turning never creates view roll; only physical HMD tilt introduced after VR entry is retained. See the [VR interaction and pose-composition specification](VR_INTERACTION_SPEC.md) for the portable implementation contract.
+Live 6DoF is enabled by default and uses an entry anchor independent of the live direction camera. By default, the left stick moves at 1.95 m/s and the right stick turns the view. Changing the movement hand swaps both roles. The default snap step is 30°, with 15°/30°/45°/60° available. Stick turning never creates view roll; only physical HMD tilt introduced after VR entry is retained. See the [VR interaction and pose-composition specification](VR_INTERACTION_SPEC.md) for the portable implementation contract.
 
 Close the game before saving from the desktop configurator. To save during play, use **Save** in the [VR settings menu](CONTROLS.md#using-vr-settings). Invalid values are replaced with safe defaults and the reason is logged.
 

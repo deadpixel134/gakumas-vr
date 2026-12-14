@@ -63,7 +63,7 @@ var tests = new (string Name, Action Run)[]
     ("VR settings allow 2x eye render scale", VrSettingsAllowTwoTimesEyeRenderScale),
     ("VR settings preserve manual VFX controls", VrSettingsPreserveManualVfxControls),
     ("VR settings load legacy JSON without manual VFX", VrSettingsLoadLegacyJsonWithoutManualVfx),
-    ("VR settings load swapped movement hand", VrSettingsLoadSwappedMovementHand),
+    ("VR settings preserve an explicit right movement hand", VrSettingsPreserveExplicitRightHand),
     ("VR settings repair invalid roles and ranges", VrSettingsRepairInvalidValues),
     ("VR settings reject unsupported schema", VrSettingsRejectUnsupportedSchema),
     ("Spatial defaults preserve baseline", SpatialDefaultsPreserveBaseline),
@@ -738,7 +738,7 @@ static void VrSettingsPreserveProductDefaults()
     Equal(0.65f, result.Settings.Render.EyeRenderScale);
     Equal(true, result.Settings.Tracking.LiveSixDofEnabled);
     Equal(true, result.Settings.Tracking.LocomotionEnabled);
-    Equal(VrHand.Right, result.Settings.Tracking.LocomotionHand);
+    Equal(VrHand.Left, result.Settings.Tracking.LocomotionHand);
     Equal(1.95f, result.Settings.Tracking.LocomotionSpeed);
     Equal(VrViewTurnMode.Snap, result.Settings.Tracking.ViewTurnMode);
     Equal(90f, result.Settings.Tracking.ViewTurnSpeed);
@@ -811,7 +811,7 @@ static void VrSettingsLoadLegacyJsonWithoutManualVfx()
     Equal(VrVisualEffectModes.Manual, result.Settings.Render.VisualEffectMode);
     Equal(true, result.Settings.Tracking.LiveSixDofEnabled);
     Equal(true, result.Settings.Tracking.LocomotionEnabled);
-    Equal(VrHand.Right, result.Settings.Tracking.LocomotionHand);
+    Equal(VrHand.Left, result.Settings.Tracking.LocomotionHand);
     Equal(1.95f, result.Settings.Tracking.LocomotionSpeed);
     Equal(VrViewTurnMode.Snap, result.Settings.Tracking.ViewTurnMode);
     Equal(90f, result.Settings.Tracking.ViewTurnSpeed);
@@ -821,14 +821,14 @@ static void VrSettingsLoadLegacyJsonWithoutManualVfx()
     Equal(1, result.Settings.Render.ManualVisualEffects.VlBloomDiffusion);
 }
 
-static void VrSettingsLoadSwappedMovementHand()
+static void VrSettingsPreserveExplicitRightHand()
 {
     const string json = """
         {
           "schemaVersion": 1,
           "tracking": {
             "locomotionEnabled": true,
-            "locomotionHand": "left",
+            "locomotionHand": "right",
             "locomotionSpeed": 2.25,
             "viewTurnMode": "smooth",
             "viewTurnSpeed": 120.0,
@@ -847,7 +847,7 @@ static void VrSettingsLoadSwappedMovementHand()
     VrSettingsValidationResult result = VrSettingsValidator.Validate(parsed);
 
     False(result.UsedFallback);
-    Equal(VrHand.Left, result.Settings.Tracking.LocomotionHand);
+    Equal(VrHand.Right, result.Settings.Tracking.LocomotionHand);
     Equal(2.25f, result.Settings.Tracking.LocomotionSpeed);
     Equal(VrViewTurnMode.Smooth, result.Settings.Tracking.ViewTurnMode);
     Equal(120f, result.Settings.Tracking.ViewTurnSpeed);
@@ -876,7 +876,7 @@ static void VrSettingsRepairInvalidValues()
     Equal(0.75f, result.Settings.Render.EyeRenderScale);
     Equal(1.40f, result.Settings.Render.ManualVisualEffects.VlBloomIntensityScale);
     Equal(1, result.Settings.Render.ManualVisualEffects.VlBloomDiffusion);
-    Equal(VrHand.Right, result.Settings.Tracking.LocomotionHand);
+    Equal(VrHand.Left, result.Settings.Tracking.LocomotionHand);
     Equal(1.95f, result.Settings.Tracking.LocomotionSpeed);
     Equal(VrViewTurnMode.Snap, result.Settings.Tracking.ViewTurnMode);
     Equal(90f, result.Settings.Tracking.ViewTurnSpeed);

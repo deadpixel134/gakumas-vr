@@ -8,7 +8,7 @@ This document defines the portable interaction contract hardware-validated in Ga
 
 ## User-visible contract
 
-- Default roles: left stick turns the view; right stick moves. Selecting the movement hand in settings swaps both roles.
+- By default, the left stick moves and the right stick turns the view. Selecting the movement hand in settings swaps both roles.
 - Movement follows the full final 3D view direction. Looking up while moving forward ascends; looking down descends.
 - Stick turning changes world-space yaw or pitch only and never creates roll.
 - Default turning is a 30° snap. Available steps are 15°/30°/45°/60°, with optional smooth turning.
