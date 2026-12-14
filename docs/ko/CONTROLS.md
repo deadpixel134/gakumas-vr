@@ -2,9 +2,14 @@
 
 # Gakumas VR 컨트롤 안내
 
-v0.178.4 기본 설정과 **Meta Quest 3의 Touch Plus 컨트롤러**를 기준으로 합니다. 아래 컨트롤러 그림은 [Meta 공식 Hardware Art 1.8](https://developers.meta.com/vr/downloads/package/oculus-controller-art/)을 사용했습니다. [원본·출처·사용 조건](../images/meta-quest-touch-plus/SOURCE.md)을 확인할 수 있습니다.
+v0.178.10 기본 설정과 **Meta Quest 3의 Touch Plus 컨트롤러**를 기준으로 합니다. 아래 컨트롤러 그림은 [Meta 공식 Hardware Art 1.8](https://developers.meta.com/vr/downloads/package/oculus-controller-art/)을 사용했습니다. [원본·출처·사용 조건](../images/meta-quest-touch-plus/SOURCE.md)을 확인할 수 있습니다.
 
-![왼손과 오른손의 기본 조작을 보여 주는 Gakumas VR 컨트롤 안내](../images/vr-controls-ko.png)
+<table>
+<tr><th width="240">왼쪽 스틱 · 이동</th><th width="240">오른쪽 스틱 · 시야 회전과 기울기</th></tr>
+<tr><td colspan="2" align="center"><img width="440" src="../images/meta-quest-touch-plus/Quest_03.png" alt="Meta Quest 3 Touch Plus 컨트롤러"></td></tr>
+</table>
+
+업데이트 시 기존에 저장한 이동 손을 유지합니다. [오른쪽 스틱 이동을 사용하는 경우의 조작 그림(이전 기본값)](../images/vr-controls-ko.png)
 
 ## 버튼 위치
 
@@ -17,11 +22,11 @@ v0.178.4 기본 설정과 **Meta Quest 3의 Touch Plus 컨트롤러**를 기준�
 
 | 입력 | 동작 |
 | --- | --- |
-| 왼쪽 스틱 기울이기 | 시야를 좌우·상하로 돌립니다. 기본값은 30° 스냅입니다. |
+| 왼쪽 스틱 기울이기 | 바라보는 방향을 기준으로 3D 공간에서 이동합니다. 위나 아래를 보며 전진하면 그 방향으로도 이동합니다. |
 | 왼쪽 스틱 클릭 | 게임 카메라를 기준으로 시점을 재정렬하고 스틱 이동·회전 및 월드 그립으로 누적된 이동을 초기화합니다. |
 | 왼손 Grip 짧게 누른 뒤 놓기 | 3D 장면의 손 보조 패널을 켜거나 끕니다. |
 | 왼손 Grip 약 0.8초 누르기 | 헤드셋 안의 VR 설정 메뉴를 열거나 닫습니다. |
-| 오른쪽 스틱 기울이기 | 바라보는 방향을 기준으로 3D 공간에서 이동합니다. 위나 아래를 보며 전진하면 그 방향으로도 이동합니다. |
+| 오른쪽 스틱 기울이기 | 시야를 좌우·상하로 돌립니다. 기본값은 30° 스냅입니다. |
 | 오른쪽 스틱 클릭 | 게임 카메라 추종과 고정 시점 사이를 전환합니다. |
 | 오른손 Grip을 누른 채 손 움직이기 | 월드 그립으로 시점을 손 움직임과 반대 방향으로 옮깁니다. Grip을 놓으면 이동한 위치를 유지합니다. |
 | 오른손으로 조준 | 레이 포인터로 게임 패널이나 VR 설정을 가리킵니다. |
@@ -39,7 +44,7 @@ v0.178.4 기본 설정과 **Meta Quest 3의 Touch Plus 컨트롤러**를 기준�
 
 ## 상하·미세 이동
 
-오른손 스틱은 현재 시야 방향으로 이동합니다. **위·아래 이동이나 미세 조정에는 오른손 Grip 월드 그립을 권장합니다.** Grip을 누른 채 손을 움직이면 시점은 손과 반대 방향으로 이동하고, 놓으면 이동한 위치가 유지됩니다.
+왼손 스틱은 현재 시야 방향으로 이동합니다. **위·아래 이동이나 미세 조정에는 오른손 Grip 월드 그립을 권장합니다.** Grip을 누른 채 손을 움직이면 시점은 손과 반대 방향으로 이동하고, 놓으면 이동한 위치가 유지됩니다.
 
 ## 캐릭터 접촉·흔들림·햅틱
 

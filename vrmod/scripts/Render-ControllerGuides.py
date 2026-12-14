@@ -1,4 +1,4 @@
-"""Lay out translated bindings around Meta's official Quest 3 Touch Plus PNG.
+"""Lay out the legacy right-stick movement bindings around Meta's official Quest 3 Touch Plus PNG.
 
 No controller pixels are redrawn. Source and attribution are in docs/images/
 meta-quest-touch-plus. Pillow and Windows CJK fonts are required.
@@ -16,7 +16,7 @@ if hashlib.sha256(SOURCE.read_bytes()).hexdigest() != EXPECTED_HASH:
 
 COPY = {
     "ko": {
-        "title": "VR 컨트롤 안내", "subtitle": "Meta Quest 3 · Touch Plus 공식 이미지 · 기본 조작",
+        "title": "VR 컨트롤 안내", "subtitle": "Meta Quest 3 · Touch Plus 공식 이미지 · 오른손 이동",
         "left": "왼손", "right": "오른손", "stick": "스틱", "grip": "Grip",
         "fingers": "Trigger = 앞쪽 검지 버튼    |    Grip = 옆쪽 중지 버튼",
         "left_rows": [
@@ -36,7 +36,7 @@ COPY = {
         "consent": "캐릭터 접촉·흔들림·햅틱: 설정 GUI에서 최초 안내문을 끝까지 읽고 1회 동의한 뒤 사용합니다.",
     },
     "en": {
-        "title": "VR controls", "subtitle": "Meta Quest 3 · Official Touch Plus artwork · Default bindings",
+        "title": "VR controls", "subtitle": "Meta Quest 3 · Official Touch Plus artwork · Right-stick movement",
         "left": "Left hand", "right": "Right hand", "stick": "Stick", "grip": "Grip",
         "fingers": "Trigger = index finger, front    |    Grip = middle finger, side",
         "left_rows": [
@@ -56,7 +56,7 @@ COPY = {
         "consent": "Character contact, jiggle and haptics require one-time consent after reading the full notice in the configurator.",
     },
     "ja": {
-        "title": "VR操作ガイド", "subtitle": "Meta Quest 3 · Touch Plus公式画像 · デフォルト操作",
+        "title": "VR操作ガイド", "subtitle": "Meta Quest 3 · Touch Plus公式画像 · 右手で移動",
         "left": "左手", "right": "右手", "stick": "スティック", "grip": "Grip",
         "fingers": "Trigger = 前側の人差し指ボタン    |    Grip = 側面の中指ボタン",
         "left_rows": [

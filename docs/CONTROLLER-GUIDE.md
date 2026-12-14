@@ -2,11 +2,11 @@
 
 ## [English](en/CONTROLS.md) | [한국어](ko/CONTROLS.md) | [日本語](ja/CONTROLS.md)
 
-Open the guide for your language, or view the controller diagrams directly:
+From v0.178.10 the left stick moves and the right stick turns the view. The language guides above show these defaults. Updates keep the saved movement hand. The diagrams below apply to right-stick movement.
 
-- [English image](images/vr-controls-en.png)
-- [한국어 이미지](images/vr-controls-ko.png)
-- [日本語の画像](images/vr-controls-ja.png)
+- [Right-stick movement](images/vr-controls-en.png)
+- [오른쪽 스틱 이동](images/vr-controls-ko.png)
+- [右スティックで移動](images/vr-controls-ja.png)
 
 The controllers use [official Meta Quest Hardware Art 1.8](https://developers.meta.com/vr/downloads/package/oculus-controller-art/). [Source and terms](images/meta-quest-touch-plus/SOURCE.md) accompany the original drawing. Mod bindings and annotations are by Gakumas VR. No Meta endorsement is implied.
 

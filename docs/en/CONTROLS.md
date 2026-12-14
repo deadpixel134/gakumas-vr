@@ -2,9 +2,14 @@
 
 # Gakumas VR controls
 
-This guide uses the v0.178.4 defaults and **Meta Quest 3 Touch Plus controllers**. Controller artwork comes from [Meta Quest Hardware Art 1.8](https://developers.meta.com/vr/downloads/package/oculus-controller-art/). See the [original artwork, source, and terms](../images/meta-quest-touch-plus/SOURCE.md).
+This guide uses the v0.178.10 defaults and **Meta Quest 3 Touch Plus controllers**. Controller artwork comes from [Meta Quest Hardware Art 1.8](https://developers.meta.com/vr/downloads/package/oculus-controller-art/). See the [original artwork, source, and terms](../images/meta-quest-touch-plus/SOURCE.md).
 
-![Gakumas VR guide to the default left- and right-hand controls](../images/vr-controls-en.png)
+<table>
+<tr><th width="240">Left stick · Move</th><th width="240">Right stick · Turn and tilt</th></tr>
+<tr><td colspan="2" align="center"><img width="440" src="../images/meta-quest-touch-plus/Quest_03.png" alt="Meta Quest 3 Touch Plus controllers"></td></tr>
+</table>
+
+Updates keep your saved movement hand. [Diagram for right-stick movement (previous default)](../images/vr-controls-en.png)
 
 ## Button locations
 
@@ -17,11 +22,11 @@ This guide uses the v0.178.4 defaults and **Meta Quest 3 Touch Plus controllers*
 
 | Input | Action |
 | --- | --- |
-| Tilt the left stick | Turn the view horizontally or vertically. The default snap step is 30°. |
+| Tilt the left stick | Move through 3D space relative to your view. Looking up or down while moving forward also moves you in that direction. |
 | Click the left stick | Recenter relative to the game camera and clear accumulated stick movement, turning, and World Grip movement. |
 | Press and release the left Grip quickly | Toggle the hand-mounted auxiliary panel in 3D scenes. |
 | Hold the left Grip for about 0.8 seconds | Open or close the in-headset VR settings menu. |
-| Tilt the right stick | Move through 3D space relative to your view. Looking up or down while moving forward also moves you in that direction. |
+| Tilt the right stick | Turn the view horizontally or vertically. The default snap step is 30°. |
 | Click the right stick | Switch between following the game camera and using a fixed viewpoint. |
 | Hold the right Grip and move your hand | World Grip shifts the viewpoint opposite your hand movement. Release Grip to stay at the new position. |
 | Aim the right controller | Point the ray at the game panel or VR settings. |
@@ -39,7 +44,7 @@ Stick navigation and World Grip are available in 6DoF scenes. Flat screens appea
 
 ## Vertical movement and fine positioning
 
-The right stick follows your current view direction. **Use right-hand World Grip for vertical movement and fine adjustments.** Hold right Grip and move your hand: the viewpoint moves in the opposite direction. Release to keep the new position.
+The left stick follows your current view direction. **Use right-hand World Grip for vertical movement and fine adjustments.** Hold right Grip and move your hand: the viewpoint moves in the opposite direction. Release to keep the new position.
 
 ## Character contact, jiggle, and haptics
 

@@ -47,7 +47,7 @@
     "contactHandRadiusMeters": 0.035,
     "contactBodyRadiusMeters": 0.06,
     "contactHandHoldSeconds": 0.1,
-    "locomotionHand": "right",
+    "locomotionHand": "left",
     "locomotionSpeed": 1.95,
     "viewTurnMode": "snap",
     "viewTurnSpeed": 90.0,

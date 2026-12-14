@@ -84,6 +84,7 @@ if ($ExpectedEdition) {
     Assert-Equal $ExpectedEdition ([string]$manifest.edition) 'Unexpected package edition.'
     $contactExcluded = $false # Both editions include contact gated by explicit user consent.
     $defaults = Get-Content -Raw -LiteralPath (Join-Path $payload 'vrmod\config\settings.json') | ConvertFrom-Json -AsHashtable
+    Assert-Equal 'left' $defaults.tracking.locomotionHand 'New installs must use the left stick for movement.'
     $contactKeys = @($defaults.tracking.Keys | Where-Object { $_ -match '^contact|^showContact(Locations|Ranges)$' })
     Assert-Equal $contactExcluded ($contactKeys.Count -eq 0) 'Contact settings do not match the package edition.'
     Assert-True ($defaults.tracking.Contains('showContactHands')) 'Hand display setting is missing.'
@@ -106,8 +107,10 @@ if ($ExpectedEdition) {
         $type = $core.GetType('GakumasVR.Core.VrSettings', $true)
         $jsonOptions = [System.Text.Json.JsonSerializerOptions]::new()
         $jsonOptions.PropertyNameCaseInsensitive = $true
-        $legacyJson = '{"tracking":{"showContactHands":true,"contactCollisionEnabled":true,"contactBoneTrialEnabled":true,"contactHapticsEnabled":true,"contactJiggleEnabled":true,"contactThighElasticEnabled":true,"showContactLocations":true,"contactShowRanges":true,"contactConsentAccepted":true}}'
+        $jsonOptions.Converters.Add([System.Text.Json.Serialization.JsonStringEnumConverter]::new())
+        $legacyJson = '{"tracking":{"locomotionHand":"right","showContactHands":true,"contactCollisionEnabled":true,"contactBoneTrialEnabled":true,"contactHapticsEnabled":true,"contactJiggleEnabled":true,"contactThighElasticEnabled":true,"showContactLocations":true,"contactShowRanges":true,"contactConsentAccepted":true}}'
         $legacy = [System.Text.Json.JsonSerializer]::Deserialize($legacyJson, $type, $jsonOptions)
+        Assert-Equal 'Right' ([string]$legacy.Tracking.LocomotionHand) 'Legacy movement hand changed.'
         Assert-True ($legacy.Tracking.ShowContactHands) 'Legacy hand display preference was not loaded.'
         Assert-Equal $contactExcluded ($null -eq $legacy.Tracking.GetType().GetProperty('ContactCollisionEnabled')) 'Unexpected legacy collision setting availability.'
         $editor = [Activator]::CreateInstance($core.GetType('GakumasVR.Core.VrSettingsEditor', $true), [object[]]@($legacy))

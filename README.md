@@ -62,22 +62,27 @@ Supported **3D scenes**, including Live, Home, and Communications, appear in **s
 
 To use the game UI in a 3D scene, **press the left Grip to show the auxiliary panel**, bring your left hand into view, then point and click with the right controller. This panel starts off and is visible only while your left hand is in view. The front panel used for 2D screens appears automatically and cannot be hidden with Grip.
 
-[![Gakumas VR default left- and right-hand controls](docs/images/vr-controls-en.png)](docs/en/CONTROLS.md)
+<table>
+<tr><th width="240">Left stick · Move</th><th width="240">Right stick · Turn and tilt</th></tr>
+<tr><td colspan="2" align="center"><img width="440" src="docs/images/meta-quest-touch-plus/Quest_03.png" alt="Meta Quest 3 Touch Plus controllers"></td></tr>
+</table>
+
+Updates keep your saved movement hand. [Diagram for right-stick movement (previous default)](docs/images/vr-controls-en.png) · [Full controls guide](docs/en/CONTROLS.md)
 
 | Action | Default input |
 |---|---|
 | Aim at the panel | Point with the right controller |
 | Click / hold and drag | A button or right trigger |
 | Back | B button (`Esc`) |
-| Move in 3D | Right thumbstick |
+| Move in 3D | Left thumbstick |
 | World grip movement / fine positioning | Hold right Grip and move your hand |
-| Turn the view | Left thumbstick — 30° snap by default |
+| Turn the view | Right thumbstick — 30° snap by default |
 | Recenter the viewpoint | Click the left thumbstick |
 | Toggle game camera follow / fixed viewpoint | Click the right thumbstick |
 | Show / hide the 3D auxiliary panel | Press and release left Grip quickly |
 | Open / close in-headset VR settings | Hold left Grip for about 0.8 seconds |
 
-Right-stick movement follows your current view direction. Looking up or down while moving forward makes you ascend or descend. **For vertical movement or fine positioning, use world grip with the right Grip.** Hold right Grip and move your hand to move the viewpoint in the opposite direction; release Grip to keep that position. Live uses 6DoF head position and rotation by default, with a viewpoint independent of the game's direction camera.
+Left-stick movement follows your current view direction. Looking up or down while moving forward makes you ascend or descend. **For vertical movement or fine positioning, use world grip with the right Grip.** Hold right Grip and move your hand to move the viewpoint in the opposite direction. Release Grip to keep that position. Live uses 6DoF head position and rotation by default, with a viewpoint independent of the game's direction camera.
 
 If pulling the trigger disturbs your aim, use **A** to click. By default, VR input is sent only while the game window is in the foreground. You can also use the mouse. Direct touch and thumbstick scrolling are unsupported.
 
@@ -105,7 +110,7 @@ Select **Korean, English, or Japanese** at the top.
 | Controls | Pointer hand, click/back buttons, movement hand and speed, snap / smooth turning |
 | Visual effects | VFX presets and individual effects |
 
-Selecting the left hand for movement assigns view turning to the right stick. The default movement speed is 1.95m/s, and snap angles of 15° / 30° / 45° / 60° are available. See [Usage and controls](docs/en/USAGE.md) for details.
+To move with the right stick and turn with the left, set the movement hand to **Right**. The default movement speed is 1.95m/s, and snap angles of 15° / 30° / 45° / 60° are available. See [Usage and controls](docs/en/USAGE.md) for details.
 
 ### Classroom graphics and performance
 
