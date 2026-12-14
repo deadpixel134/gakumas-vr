@@ -12,6 +12,8 @@ VDXR (Virtual Desktop)을 통한 동작 테스트를 완료했습니다.
 
 [릴리스 다운로드](https://github.com/deadpixel134/gakumas-vr/releases) · [자세한 설치 안내](docs/ko/INSTALLATION.md) · [자세한 조작 안내](docs/ko/USAGE.md)
 
+인스톨러와 설정 앱은 처음 실행할 때 Windows 표시 언어를 사용합니다. 지원하지 않는 언어는 영어로 표시합니다. 직접 고른 언어는 이 모드에만 저장되며 업데이트 후에도 유지됩니다. VR 설정 패널을 다시 열면 마지막으로 선택한 언어가 표시됩니다.
+
 ## 준비물
 
 - Windows 11 x64와 정상 설치된 학원 아이돌마스터 **DMM판** — Unity 6000.0.77f1 기준

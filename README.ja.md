@@ -12,6 +12,8 @@ VDXR（Virtual Desktop）での動作テストを完了しています。
 
 [リリースをダウンロード](https://github.com/deadpixel134/gakumas-vr/releases) · [詳しいインストール手順](docs/ja/INSTALLATION.md) · [詳しい操作方法](docs/ja/USAGE.md)
 
+インストーラーと設定アプリは、初回起動時に Windows の表示言語を使用します。未対応の言語の場合は英語で表示します。選択した言語はこの MOD に保存され、更新後も維持されます。 VR 設定パネルを開き直すと、最後に選択した言語が反映されます。
+
 ## 必要なもの
 
 - Windows 11 x64と、正常にインストールされた学園アイドルマスターの**DMM版** — Unity 6000.0.77f1基準

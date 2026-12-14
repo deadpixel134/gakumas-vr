@@ -1195,6 +1195,8 @@ static void LanguagePreferences()
 {
     string root = Path.Combine(Path.GetTempPath(), "GakumasVR-language-tests-" + Guid.NewGuid().ToString("N"));
     Directory.CreateDirectory(root);
+    Equal(VrUiLanguage.English, VrUiPreferences.Load(root, System.Globalization.CultureInfo.GetCultureInfo("fr-FR")));
+    Equal(VrUiLanguage.Korean, VrUiPreferences.Load(root, System.Globalization.CultureInfo.GetCultureInfo("ko-KR")));
     Equal(VrUiLanguage.Japanese, VrUiPreferences.Load(root, System.Globalization.CultureInfo.GetCultureInfo("ja-JP")));
     File.WriteAllText(Path.Combine(root, "configurator-language.txt"), "en");
     Equal(VrUiLanguage.English, VrUiPreferences.Load(root));
@@ -1205,7 +1207,8 @@ static void LanguagePreferences()
     }
     Equal("en", File.ReadAllText(Path.Combine(root, "configurator-language.txt")));
     File.WriteAllText(Path.Combine(root, "ui-language.txt"), "invalid");
-    Equal(VrUiLanguage.Korean, VrUiPreferences.Load(root));
+    Equal(VrUiLanguage.English, VrUiPreferences.Load(root));
+    Equal("invalid", File.ReadAllText(Path.Combine(root, "ui-language.txt")));
     string blocked = Path.Combine(root, "not-a-directory"); File.WriteAllText(blocked, "keep");
     Equal(false, VrUiPreferences.TrySave(VrUiLanguage.Japanese, blocked));
     Equal("keep", File.ReadAllText(blocked));

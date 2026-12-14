@@ -11,7 +11,7 @@ public static class VrUiPreferences
     { VrUiLanguage.English => "en", VrUiLanguage.Japanese => "ja", _ => "ko" };
 
     public static VrUiLanguage Parse(string code) => code.Trim().ToLowerInvariant() switch
-    { "en" => VrUiLanguage.English, "ja" => VrUiLanguage.Japanese, _ => VrUiLanguage.Korean };
+    { "ko" => VrUiLanguage.Korean, "ja" => VrUiLanguage.Japanese, _ => VrUiLanguage.English };
 
     public static VrUiLanguage Load(string? directory = null, CultureInfo? culture = null)
     {
@@ -23,8 +23,7 @@ public static class VrUiPreferences
             if (File.Exists(path)) return Parse(File.ReadAllText(path));
         }
         catch { /* A preference read must not stop either UI. */ }
-        return (culture ?? CultureInfo.CurrentUICulture).TwoLetterISOLanguageName switch
-        { "en" => VrUiLanguage.English, "ja" => VrUiLanguage.Japanese, _ => VrUiLanguage.Korean };
+        return Parse((culture ?? CultureInfo.CurrentUICulture).TwoLetterISOLanguageName);
     }
 
     public static bool TrySave(VrUiLanguage language, string? directory = null)

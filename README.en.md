@@ -12,6 +12,8 @@ Operation has been tested through VDXR (Virtual Desktop).
 
 [Download a release](https://github.com/deadpixel134/gakumas-vr/releases) · [Full installation guide](docs/en/INSTALLATION.md) · [Full controls guide](docs/en/USAGE.md)
 
+The installer and settings app use your Windows display language until you choose another language. Unsupported languages default to English. Your choice is saved for this mod across updates. Reopen the VR settings panel to see the latest selection.
+
 ## Requirements
 
 - Windows 11 x64 and a working **DMM edition** installation of Gakuen Idolmaster — targets Unity 6000.0.77f1
